@@ -8,7 +8,6 @@ export const colors = {
   textDark: "#2B2B2B",
   white: "#FFFFFF",
   whiteFaded: "rgba(255,255,255,0.85)",
-  scrollbar: "rgba(255,255,255,0.6)",
   frameBorder: "#000000",
   navGreen: "#3C4A34",
 };
@@ -29,8 +28,6 @@ export const styles = StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 20,
   },
-
-  // Header
   headerRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -41,91 +38,134 @@ export const styles = StyleSheet.create({
     marginRight: 12,
   },
   headerTitle: {
+    flex: 1,
     fontSize: 19,
     fontWeight: "700",
     color: colors.textDark,
   },
-
-  // Card (accordion item)
   card: {
+    flexDirection: "row",
+    alignItems: "center",
     borderWidth: 1.5,
     borderColor: colors.cardBorder,
     borderRadius: 14,
-    marginBottom: 18,
-    overflow: "hidden",
+    marginBottom: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 18,
     backgroundColor: colors.cardBackground,
   },
-  cardHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+  cardTextContainer: {
+    flex: 1,
+    marginRight: 12,
   },
   cardTitle: {
     fontSize: 16,
     fontWeight: "700",
     color: colors.textDark,
-    flexShrink: 1,
     lineHeight: 21,
   },
-  chevronCollapsedWrapper: {
-    paddingVertical: 2,
-  },
-
-  // Expanded panel with exercises
-  expandedPanel: {
-    backgroundColor: colors.darkGreen,
-    borderBottomLeftRadius: 12,
-    borderBottomRightRadius: 12,
-    marginHorizontal: 8,
-    marginBottom: 8,
-    paddingVertical: 10,
-    paddingLeft: 14,
-    paddingRight: 10,
-    flexDirection: "row",
-  },
-  listaExercicios: {
-    flex: 1,
-  },
-  exercicioDestaque: {
-    color: colors.white,
+  cardSubtitle: {
+    marginTop: 5,
     fontSize: 13,
+    color: colors.darkGreen,
+  },
+  exerciseCard: {
+    borderWidth: 1.5,
+    borderColor: colors.cardBorder,
+    borderRadius: 14,
+    marginBottom: 12,
+    overflow: "hidden",
+    backgroundColor: colors.cardBackground,
+  },
+  exerciseHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    backgroundColor: colors.darkGreen,
+  },
+  exerciseHeaderText: {
+    flex: 1,
+    marginRight: 12,
+  },
+  exerciseTitle: {
+    color: colors.white,
+    fontSize: 16,
     fontWeight: "700",
     marginBottom: 6,
   },
-  textoExercicio: {
+  exerciseDetails: {
     color: colors.whiteFaded,
-    fontSize: 13,
-    marginBottom: 4,
+    fontSize: 14,
   },
-  scrollbarTrack: {
-    width: 4,
-    borderRadius: 2,
-    backgroundColor: "rgba(255,255,255,0.2)",
-    marginLeft: 8,
-    justifyContent: "flex-start",
+  exercisePanel: {
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 16,
   },
-  scrollbarThumb: {
-    width: 4,
-    height: 28,
-    borderRadius: 2,
-    backgroundColor: colors.scrollbar,
-  },
-
-  // Barra colapsada (apenas uma tira verde com chevron)
-  barraColapsada: {
-    backgroundColor: colors.darkGreen,
-    borderBottomLeftRadius: 12,
-    borderBottomRightRadius: 12,
-    marginHorizontal: 8,
+  exerciseDescription: {
+    color: colors.textDark,
+    fontSize: 14,
+    lineHeight: 20,
     marginBottom: 8,
-    paddingVertical: 8,
-    alignItems: "center",
-    justifyContent: "center",
   },
-
-  // Barra de navegação inferior
+  exerciseFields: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginHorizontal: -5,
+    marginTop: 4,
+  },
+  exerciseField: {
+    flex: 1,
+    minWidth: 86,
+    marginHorizontal: 5,
+    marginBottom: 12,
+  },
+  exerciseFieldLabel: {
+    color: colors.textDark,
+    fontSize: 13,
+    fontWeight: "600",
+    marginBottom: 6,
+  },
+  exerciseInput: {
+    minHeight: 44,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    color: colors.textDark,
+    backgroundColor: colors.white,
+    fontSize: 15,
+  },
+  exerciseError: {
+    color: "#9B1C1C",
+    fontSize: 13,
+    marginBottom: 10,
+  },
+  exerciseSuccess: {
+    color: colors.darkGreen,
+    fontSize: 13,
+    marginBottom: 10,
+  },
+  saveButton: {
+    alignItems: "center",
+    borderRadius: 8,
+    paddingVertical: 12,
+    backgroundColor: colors.darkGreen,
+  },
+  saveButtonDisabled: {
+    opacity: 0.65,
+  },
+  saveButtonText: {
+    color: colors.white,
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  observacaoText: {
+    fontSize: 14,
+    color: colors.textDark,
+    lineHeight: 20,
+  },
   barraNavegacaoInferior: {
     flexDirection: "row",
     justifyContent: "space-evenly",

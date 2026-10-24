@@ -19,17 +19,12 @@ const apiUrl =
   process.env.NEXT_PUBLIC_AUTH_API;
 
 export default function TreinosScreen() {
-  const [chaveAberta, setChaveAberta] = useState(null);
   const [treinos, setTreinos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const sessao = obterSessao();
   const codusuario = sessao?.usuario?.codusuario;
-
-  const alternarExpansao = (key) => {
-    setChaveAberta((prev) => (prev === key ? null : key));
-  };
 
   useEffect(() => {
     async function carregarTreinos() {
@@ -47,7 +42,7 @@ export default function TreinosScreen() {
 
       try {
         const resposta = await fetch(
-          `${apiUrl}/api/Treino?codusuario=${codusuario}`
+          `${apiUrl}/api/Treino?codusuario=${encodeURIComponent(codusuario)}`
         );
 
         if (!resposta.ok) {
@@ -55,6 +50,10 @@ export default function TreinosScreen() {
         }
 
         const dados = await resposta.json();
+
+        if (!Array.isArray(dados)) {
+          throw new Error("A API retornou uma lista de treinos inválida.");
+        }
 
         setTreinos(dados);
       } catch (requestError) {
@@ -67,6 +66,17 @@ export default function TreinosScreen() {
 
     carregarTreinos();
   }, [codusuario]);
+
+  function abrirTreino(treino) {
+    router.push({
+      pathname: "/treinoDetalhes",
+      params: {
+        codusuario: String(codusuario),
+        codtreino: String(treino.codtreino),
+        descricao: treino.descricao || "Treino",
+      },
+    });
+  }
 
   return (
     <View style={styles.frame}>
@@ -114,87 +124,37 @@ export default function TreinosScreen() {
 
           {!loading &&
             !error &&
-            treinos.map((item) => {
-              const estaExpandido =
-                chaveAberta === item.codtreino;
+            treinos.map((treino, index) => {
+              const codtreino = treino.codtreino;
+              const exercicios = Array.isArray(treino.exercicios)
+                ? treino.exercicios
+                : [];
 
               return (
-                <View
-                  key={item.codtreino}
+                <TouchableOpacity
+                  key={codtreino ?? `treino-${index}`}
                   style={styles.card}
+                  activeOpacity={0.7}
+                  disabled={codtreino === undefined || codtreino === null}
+                  onPress={() => abrirTreino(treino)}
                 >
-                  <TouchableOpacity
-                    style={styles.cardHeader}
-                    activeOpacity={0.7}
-                    onPress={() =>
-                      alternarExpansao(item.codtreino)
-                    }
-                  >
+                  <View style={styles.cardTextContainer}>
                     <Text style={styles.cardTitle}>
-                      {item.descricao}
+                      {treino.descricao || "Treino"}
                     </Text>
+                    <Text style={styles.cardSubtitle}>
+                      {exercicios.length === 1
+                        ? "1 exercício"
+                        : `${exercicios.length} exercícios`}
+                    </Text>
+                  </View>
 
-                    {!estaExpandido && (
-                      <Ionicons
-                        name="chevron-down"
-                        size={18}
-                        color={colors.textDark}
-                      />
-                    )}
-                  </TouchableOpacity>
-
-                  {estaExpandido ? (
-                    <View style={styles.expandedPanel}>
-                      <View style={styles.listaExercicios}>
-                        {item.exercicios &&
-                        item.exercicios.length > 0 ? (
-                          item.exercicios.map(
-                            (exercicio, idx) => (
-                              <Text
-                                key={exercicio.codexercicio}
-                                style={
-                                  idx === 0
-                                    ? styles.exercicioDestaque
-                                    : styles.textoExercicio
-                                }
-                              >
-                                {exercicio.nome},{" "}
-                                {exercicio.series} x{" "}
-                                {exercicio.repeticoes}
-                              </Text>
-                            )
-                          )
-                        ) : (
-                          <Text
-                            style={styles.textoExercicio}
-                          >
-                            Nenhum exercício cadastrado.
-                          </Text>
-                        )}
-                      </View>
-
-                      <View style={styles.scrollbarTrack}>
-                        <View
-                          style={styles.scrollbarThumb}
-                        />
-                      </View>
-                    </View>
-                  ) : (
-                    <TouchableOpacity
-                      style={styles.barraColapsada}
-                      activeOpacity={0.7}
-                      onPress={() =>
-                        alternarExpansao(item.codtreino)
-                      }
-                    >
-                      <Ionicons
-                        name="chevron-up"
-                        size={16}
-                        color={colors.white}
-                      />
-                    </TouchableOpacity>
-                  )}
-                </View>
+                  <Ionicons
+                    name="chevron-forward"
+                    size={22}
+                    color={colors.textDark}
+                  />
+                </TouchableOpacity>
               );
             })}
 

@@ -75,6 +75,40 @@ export const styles = StyleSheet.create({
     color: colors.textDark,
     lineHeight: 20,
   },
+  historySection: {
+    marginTop: 28,
+  },
+  historyTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.textDark,
+    marginBottom: 12,
+  },
+  historyCard: {
+    borderWidth: 1,
+    borderColor: colors.inputBorder,
+    borderRadius: 12,
+    backgroundColor: colors.inputBackground,
+    padding: 14,
+    marginBottom: 12,
+  },
+  historyDate: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.textMuted,
+    marginBottom: 8,
+  },
+  historyDescription: {
+    fontSize: 14,
+    color: colors.textDark,
+    lineHeight: 20,
+  },
+  historyMessage: {
+    fontSize: 14,
+    color: colors.textMuted,
+    lineHeight: 20,
+    marginBottom: 12,
+  },
 
   // Rodapé fixo (fundo verde oliva)
   bottomSection: {
