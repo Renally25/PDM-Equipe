@@ -39,6 +39,20 @@ export default StyleSheet.create({
     opacity: 0.8,
     marginTop: 5,
     marginBottom: 15,
+    textDecorationLine: "underline",
+  },
+  recuperacaoMensagem: {
+    color: "#3B4231",
+    fontSize: 14,
+    marginHorizontal: "10%",
+    marginBottom: 12,
+    textAlign: "center",
+  },
+  recuperacaoErro: {
+    color: "#A12622",
+  },
+  recuperacaoButtonDisabled: {
+    opacity: 0.5,
   },
   inputarea: {
     width: "80%",
@@ -71,6 +85,7 @@ export default StyleSheet.create({
     padding: 12,
     borderRadius: 20,
     paddingHorizontal: 50,
+    marginTop: 20,
   },
   textbutton: {
     color: "#D5CDB8",

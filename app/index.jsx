@@ -27,6 +27,7 @@ export default function Login() {
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
   const [mostrarSenha, setMostrarSenha] = useState(false);
+
   async function fazerLogin() {
     setErro("");
 
@@ -234,9 +235,19 @@ export default function Login() {
         </Text>
       )}
 
-      <Text style={styles.textoOblivio}>
-        Esqueceu a senha?
-      </Text>
+      <TouchableOpacity
+        onPress={() =>
+          router.push({
+            pathname: "/recuperarSenha",
+            params: { email: email.trim() },
+          })
+        }
+        accessibilityRole="button"
+      >
+        <Text style={styles.textoOblivio}>
+          Esqueceu a senha?
+        </Text>
+      </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.button}

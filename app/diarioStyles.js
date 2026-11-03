@@ -3,13 +3,13 @@ import { StyleSheet } from 'react-native';
 export const colors = {
   background: '#DAD3C0',
   textDark: '#2B2B2B',
-  textMuted: '#5C5C52',
+  textMuted: '#6B6B60',
   inputBorder: '#3C4A34',
   inputBackground: '#DAD3C0',
-  bottomSection: '#8B9174',
-  buttonBackground: '#2B2B2B',
+  bottomSection: '#868D6A',
+  buttonBackground: '#3B4231',
   buttonText: '#FFFFFF',
-  footerText: '#3C4A34',
+  footerText: '#3B4231',
   frameBorder: '#000000',
 };
 

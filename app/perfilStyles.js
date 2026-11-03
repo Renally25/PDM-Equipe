@@ -58,6 +58,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 10,
+    overflow: 'hidden',
+  },
+  profileImage: {
+    width: '100%',
+    height: '100%',
   },
   userName: {
     fontSize: 16,
@@ -113,5 +118,53 @@ export const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
     color: colors.textDark,
+  },
+  passwordForm: {
+    borderWidth: 1.5,
+    borderColor: colors.cardBorder,
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    marginBottom: 16,
+    backgroundColor: colors.cardBackground,
+  },
+  passwordLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: colors.textDark,
+    marginBottom: 6,
+  },
+  passwordInput: {
+    minHeight: 44,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    marginBottom: 14,
+    color: colors.textDark,
+  },
+  passwordButton: {
+    alignItems: 'center',
+    borderRadius: 8,
+    paddingVertical: 12,
+    backgroundColor: colors.cardBorder,
+  },
+  passwordButtonDisabled: {
+    opacity: 0.6,
+  },
+  passwordButtonText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  passwordMessage: {
+    fontSize: 13,
+    marginTop: 10,
+  },
+  passwordError: {
+    color: '#9B2C2C',
+  },
+  passwordSuccess: {
+    color: colors.cardBorder,
   },
 });
