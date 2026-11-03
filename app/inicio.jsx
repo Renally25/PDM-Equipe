@@ -8,7 +8,7 @@ import {
   View,
 } from "react-native";
 
-import styles from "./inicioStyles";
+import styles from "../styles/inicioStyles";
 
 export default function Inicio() {
   const { codusuario } = useLocalSearchParams();

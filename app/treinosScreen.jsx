@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { colors, styles } from "./treinosStyles";
+import { colors, styles } from "../styles/treinosStyles";
 import { obterSessao } from "../utils/session";
 
 const tituloTela = "Meus Treinos";

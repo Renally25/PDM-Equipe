@@ -1,5 +1,5 @@
 import { Text, TouchableOpacity, View } from "react-native";
-import styles from "../../app/consultasStyles";
+import styles from "../../styles/consultasStyles";
 
 export default function CalendarDay({
   day,

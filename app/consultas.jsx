@@ -25,7 +25,7 @@ import {
   formatAppointment,
 } from "../utils/consultasUtils";
 import { obterSessao } from "../utils/session";
-import styles from "./consultasStyles";
+import styles from "../styles/consultasStyles";
 
 const weekDays = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SAB"];
 

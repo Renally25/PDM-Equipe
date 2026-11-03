@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { colors, styles } from "./diarioStyles";
+import { colors, styles } from "../styles/diarioStyles";
 import { obterSessao } from "../utils/session";
 
 const apiUrl =

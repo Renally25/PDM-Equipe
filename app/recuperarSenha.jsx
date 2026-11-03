@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
 } from "react-native";
 
-import styles from "./styles";
+import styles from "../styles/styles";
 
 const apiUrl =
   process.env.EXPO_PUBLIC_AUTH_API ||

@@ -13,7 +13,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { useState } from "react";
 
-import styles from "./styles";
+import styles from "../styles/styles";
 
 import { definirSessao } from "../utils/session";
 

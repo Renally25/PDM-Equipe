@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Text, TouchableOpacity, View } from "react-native";
-import styles from "../../app/consultasStyles";
+import styles from "../../styles/consultasStyles";
 
 export default function MonthHeader({ month, onChange }) {
   return (

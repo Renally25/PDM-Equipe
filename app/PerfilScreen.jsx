@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { colors, styles } from "./perfilStyles";
+import { colors, styles } from "../styles/perfilStyles";
 import { obterSessao } from "../utils/session";
 
 const apiUrl =

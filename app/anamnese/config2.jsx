@@ -12,7 +12,7 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AntDesign } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
-import styles from "./configPerfilStyles";
+import styles from "../../styles/configPerfilStyles";
 
 export default function Config2() {
   const { codusuario } = useLocalSearchParams();

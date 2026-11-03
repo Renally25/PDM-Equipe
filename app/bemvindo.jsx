@@ -11,7 +11,7 @@ import {
   View,
 } from "react-native";
 
-import styles from "./bemvindoStyles";
+import styles from "../styles/bemvindoStyles";
 
 export default function Bemvindo() {
   // Recupera os parâmetros enviados para esta tela
