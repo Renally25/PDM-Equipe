@@ -84,8 +84,12 @@ export function Calendario() {
   const [error, setError] = useState("");
   const [professional, setProfessional] = useState(null);
   const [selectedTime, setSelectedTime] = useState("");
+  const [occupiedTimes, setOccupiedTimes] = useState([]);
+  const [loadingAvailability, setLoadingAvailability] = useState(false);
+  const [availabilityError, setAvailabilityError] = useState("");
   const [confirmationVisible, setConfirmationVisible] =
     useState(false);
+  const [confirmationError, setConfirmationError] = useState("");
   const [saving, setSaving] = useState(false);
   const [cancellationAppointment, setCancellationAppointment] =
     useState(null);
@@ -191,6 +195,59 @@ export function Calendario() {
     carregarConsultas();
   }, [codigoUsuario, codusuario, sessao?.usuario?.codusuario]);
 
+  useEffect(() => {
+    if (!professional || !apiUrl) return;
+
+    const controller = new AbortController();
+
+    async function carregarHorariosOcupados() {
+      setLoadingAvailability(true);
+      setAvailabilityError("");
+
+      try {
+        const params = new URLSearchParams({
+          tipoProfissional: professional.tipo,
+          codprofissional: String(professional.codusuario),
+          dataconsulta: dateKey(selectedDate),
+        });
+        const response = await fetch(
+          `${apiUrl}/api/Consulta?${params}`,
+          { signal: controller.signal },
+        );
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.error || "Não foi possível verificar os horários.",
+          );
+        }
+
+        if (!Array.isArray(data.horariosOcupados)) {
+          throw new Error("A resposta de horários ocupados é inválida.");
+        }
+
+        setOccupiedTimes(
+          data.horariosOcupados.map((time) => String(time).slice(0, 5)),
+        );
+      } catch (requestError) {
+        if (requestError.name !== "AbortError") {
+          console.error("ERRO AO BUSCAR HORÁRIOS OCUPADOS:", requestError);
+          setAvailabilityError(
+            "Não foi possível verificar os horários. Tente novamente.",
+          );
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoadingAvailability(false);
+        }
+      }
+    }
+
+    carregarHorariosOcupados();
+
+    return () => controller.abort();
+  }, [professional, selectedDate]);
+
   function changeMonth(amount) {
     setCurrentMonth(
       (month) =>
@@ -214,6 +271,14 @@ export function Calendario() {
     }
 
     setSelectedDate(day);
+    setSelectedTime("");
+    setOccupiedTimes([]);
+    setAvailabilityError(
+      professional && !apiUrl
+        ? "Configure EXPO_PUBLIC_AUTH_API para verificar os horários."
+        : "",
+    );
+    setLoadingAvailability(Boolean(professional && apiUrl));
   }
 
   async function confirmAppointment() {
@@ -221,12 +286,16 @@ export function Calendario() {
       !codigoUsuario ||
       !professional ||
       !selectedTime ||
+      occupiedTimes.includes(selectedTime) ||
+      loadingAvailability ||
+      availabilityError ||
       saving
     ) {
       return;
     }
 
     setSaving(true);
+    setConfirmationError("");
 
     let codtreinador = null;
     let codpsicologo = null;
@@ -272,9 +341,15 @@ export function Calendario() {
       const dados = await resposta.json();
 
       if (!resposta.ok) {
-        console.error(
-          "Erro ao marcar consulta:",
-          dados
+        if (resposta.status === 409) {
+          setOccupiedTimes((times) =>
+            times.includes(selectedTime)
+              ? times
+              : [...times, selectedTime],
+          );
+        }
+        setConfirmationError(
+          dados.error || "Não foi possível marcar a consulta.",
         );
         return;
       }
@@ -286,6 +361,11 @@ export function Calendario() {
         ...currentEvents,
         novaConsulta,
       ]);
+      setOccupiedTimes((times) =>
+        times.includes(selectedTime)
+          ? times
+          : [...times, selectedTime],
+      );
 
       setConfirmationVisible(false);
       setProfessional(null);
@@ -451,9 +531,17 @@ export function Calendario() {
                   professional?.codusuario ===
                   item.codusuario
                 }
-                onPress={() =>
-                  setProfessional(item)
-                }
+                onPress={() => {
+                  setSelectedTime("");
+                  setOccupiedTimes([]);
+                  setAvailabilityError(
+                    apiUrl
+                      ? ""
+                      : "Configure EXPO_PUBLIC_AUTH_API para verificar os horários.",
+                  );
+                  setLoadingAvailability(Boolean(apiUrl));
+                  setProfessional(item);
+                }}
               />
             ))}
           </View>
@@ -470,12 +558,38 @@ export function Calendario() {
                 selected={
                   selectedTime === time
                 }
+                disabled={
+                  !professional ||
+                  loadingAvailability ||
+                  Boolean(availabilityError) ||
+                  occupiedTimes.includes(time)
+                }
                 onPress={() =>
                   setSelectedTime(time)
                 }
               />
             ))}
           </View>
+
+          {loadingAvailability ? (
+            <ActivityIndicator
+              color={styles.colors.darkGreen}
+              style={styles.availabilityIndicator}
+            />
+          ) : null}
+
+          {!loadingAvailability && availabilityError ? (
+            <Text style={styles.message}>{availabilityError}</Text>
+          ) : null}
+
+          {!loadingAvailability &&
+          professional &&
+          !availabilityError &&
+          availableTimes.every((time) => occupiedTimes.includes(time)) ? (
+            <Text style={styles.message}>
+              Não há horários disponíveis para este profissional nesta data.
+            </Text>
+          ) : null}
 
           <TouchableOpacity
             style={[
@@ -487,11 +601,15 @@ export function Calendario() {
             disabled={
               !professional ||
               !selectedTime ||
+              occupiedTimes.includes(selectedTime) ||
+              loadingAvailability ||
+              Boolean(availabilityError) ||
               saving
             }
-            onPress={() =>
+            onPress={() => {
+              setConfirmationError("");
               setConfirmationVisible(true)
-            }
+            }}
             activeOpacity={0.8}
           >
             <Text
@@ -637,6 +755,12 @@ export function Calendario() {
                 )}{" "}
                 às {selectedTime}
               </Text>
+
+              {!!confirmationError && (
+                <Text style={styles.modalError}>
+                  {confirmationError}
+                </Text>
+              )}
 
               <View
                 style={styles.modalActions}

@@ -152,6 +152,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.darkGreen,
     borderColor: colors.darkGreen,
   },
+  selectionButtonDisabled: {
+    opacity: 0.4,
+  },
+  availabilityIndicator: {
+    marginBottom: 16,
+  },
   selectionButtonText: {
     color: colors.textDark,
     fontSize: 13,

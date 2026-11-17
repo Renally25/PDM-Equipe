@@ -55,14 +55,17 @@ export function EventCard({ event, onCancel, cancellationInProgress }) {
   );
 }
 
-export function SelectionButton({ label, selected, onPress }) {
+export function SelectionButton({ label, selected, onPress, disabled = false }) {
   return (
     <TouchableOpacity
       style={[
         styles.selectionButton,
         selected && styles.selectionButtonSelected,
+        disabled && styles.selectionButtonDisabled,
       ]}
       onPress={onPress}
+      disabled={disabled}
+      accessibilityState={{ disabled }}
       activeOpacity={0.7}
     >
       <Text
