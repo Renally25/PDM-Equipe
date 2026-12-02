@@ -8,18 +8,18 @@ import {
 } from "react-native";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { colors, styles } from "../styles/homeScreenStyles";
-import { obterSessao } from "../utils/session";
+import { colors, styles } from "../../styles/homeScreenStyles";
+import { obterSessao } from "../../utils/session";
 
 const apiUrl =
   process.env.EXPO_PUBLIC_AUTH_API ||
   process.env.NEXT_PUBLIC_AUTH_API;
 
 const shortcuts = [
-  { key: "treinosScreen", label: "Treinos", icon: "barbell-outline" },
-  { key: "diarios", label: "Diários", icon: "pencil-outline" },
-  { key: "consultas", label: "Consultas", icon: "calendar-outline" },
-  { key: "fisioScreen", label: "Fisioterapia", icon: "location-outline" },
+  { key: "/funcionalidades/treinosScreen", label: "Treinos", icon: "barbell-outline" },
+  { key: "/funcionalidades/diarios", label: "Diários", icon: "pencil-outline" },
+  { key: "/funcionalidades/consultas", label: "Consultas", icon: "calendar-outline" },
+  { key: "/funcionalidades/fisioScreen", label: "Fisioterapia", icon: "location-outline" },
 ];
 
 export default function HomeScreen() {
@@ -145,7 +145,7 @@ export default function HomeScreen() {
                 key={item.key}
                 style={styles.itemGrade}
                 activeOpacity={0.7}
-                onPress={() => router.push(`/${item.key}`)}
+                onPress={() => router.push(item.key)}
               >
                 <View style={styles.caixaIconeGrade}>
                   <Ionicons
@@ -172,7 +172,7 @@ export default function HomeScreen() {
 
           <TouchableOpacity
             style={styles.wrapperIconeNavegacao}
-            onPress={() => router.push("/PerfilScreen")}
+            onPress={() => router.push("/home/PerfilScreen")}
           >
             <Ionicons
               name="person-outline"

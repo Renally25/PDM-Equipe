@@ -12,7 +12,7 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AntDesign } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
-import styles from "../../styles/configPerfilStyles";
+import styles from "../../../styles/configPerfilStyles";
 
 export default function Config2() {
   const { codusuario } = useLocalSearchParams();
@@ -93,7 +93,7 @@ export default function Config2() {
       await AsyncStorage.setItem(chave, JSON.stringify(anamneseAtualizada));
 
       router.push({
-        pathname: "./config3",
+        pathname: "/primeiroLogin/anamnese/config3",
         params: {
           codusuario: String(codigoUsuario),
         },

@@ -1,21 +1,13 @@
 import { router, useLocalSearchParams } from "expo-router";
 
-import {
-  Image,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
-import styles from "../styles/inicioStyles";
+import styles from "../../styles/inicioStyles";
 
 export default function Inicio() {
   const { codusuario } = useLocalSearchParams();
 
-  const codigoUsuario = Array.isArray(codusuario)
-    ? codusuario[0]
-    : codusuario;
+  const codigoUsuario = Array.isArray(codusuario) ? codusuario[0] : codusuario;
 
   return (
     <ScrollView
@@ -29,9 +21,7 @@ export default function Inicio() {
           style={styles.heroImage}
         />
 
-        <Text style={styles.title}>
-          Bem-vindo ao Raggio Studio
-        </Text>
+        <Text style={styles.title}>Bem-vindo ao Raggio Studio</Text>
 
         <Text style={styles.subtitle}>
           Agora que seus dados foram confirmados, veja o seu plano inicial e
@@ -42,7 +32,7 @@ export default function Inicio() {
           style={styles.button}
           onPress={() =>
             router.push({
-              pathname: "/homeScreen",
+              pathname: "/home/homeScreen",
               params: {
                 codusuario: String(codigoUsuario),
               },
@@ -50,9 +40,7 @@ export default function Inicio() {
           }
           activeOpacity={0.8}
         >
-          <Text style={styles.buttonText}>
-            Ir para o início
-          </Text>
+          <Text style={styles.buttonText}>Ir para o início</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>

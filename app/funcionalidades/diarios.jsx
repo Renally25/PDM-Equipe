@@ -2,30 +2,26 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-  ActivityIndicator,
-  SafeAreaView,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    ActivityIndicator,
+    SafeAreaView,
+    ScrollView,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
-import { colors, styles } from "../styles/diarioStyles";
-import { obterSessao } from "../utils/session";
+import { colors, styles } from "../../styles/diarioStyles";
+import { obterSessao } from "../../utils/session";
 
 const apiUrl =
-  process.env.EXPO_PUBLIC_AUTH_API ||
-  process.env.NEXT_PUBLIC_AUTH_API;
+  process.env.EXPO_PUBLIC_AUTH_API || process.env.NEXT_PUBLIC_AUTH_API;
 
 const screenTitle = "Diário de Hoje";
 const footerNote = "Seu psicólogo\npoderá ver este registro.";
 
 function formatarDataDiario(diario) {
   const valorData =
-    diario.datadiario ||
-    diario.data ||
-    diario.createdAt ||
-    diario.created_at;
+    diario.datadiario || diario.data || diario.createdAt || diario.created_at;
 
   if (!valorData) {
     return "Data não informada";
@@ -34,7 +30,7 @@ function formatarDataDiario(diario) {
   const data = new Date(
     /^\d{4}-\d{2}-\d{2}$/.test(String(valorData))
       ? `${valorData}T00:00:00`
-      : valorData
+      : valorData,
   );
 
   return Number.isNaN(data.getTime())
@@ -61,7 +57,7 @@ export default function DiarioScreen() {
     async function carregarDiarios() {
       if (!apiUrl) {
         setErroDiarios(
-          "Configure EXPO_PUBLIC_AUTH_API para carregar os diários."
+          "Configure EXPO_PUBLIC_AUTH_API para carregar os diários.",
         );
         setCarregandoDiarios(false);
         return;
@@ -76,8 +72,8 @@ export default function DiarioScreen() {
       try {
         const resposta = await fetch(
           `${apiUrl}/api/Diario?codusuario=${encodeURIComponent(
-            codigoUsuario
-          )}`
+            codigoUsuario,
+          )}`,
         );
 
         if (!resposta.ok) {
@@ -85,9 +81,7 @@ export default function DiarioScreen() {
         }
 
         const dados = await resposta.json();
-        const registros = Array.isArray(dados)
-          ? dados
-          : dados.diarios;
+        const registros = Array.isArray(dados) ? dados : dados.diarios;
 
         if (!Array.isArray(registros)) {
           throw new Error("A resposta da API não contém uma lista de diários.");
@@ -144,7 +138,7 @@ export default function DiarioScreen() {
         return;
       }
 
-      router.push("/homeScreen");
+      router.push("/home/homeScreen");
     } catch (error) {
       console.error("Erro ao salvar diário:", error);
     }
@@ -161,14 +155,10 @@ export default function DiarioScreen() {
           <View style={styles.headerRow}>
             <TouchableOpacity
               style={styles.backButton}
-              onPress={() => router.push("/homeScreen")}
+              onPress={() => router.push("/home/homeScreen")}
               activeOpacity={0.7}
             >
-              <Ionicons
-                name="arrow-back"
-                size={22}
-                color={colors.textDark}
-              />
+              <Ionicons name="arrow-back" size={22} color={colors.textDark} />
             </TouchableOpacity>
 
             <Text style={styles.headerTitle}>{screenTitle}</Text>
@@ -183,9 +173,7 @@ export default function DiarioScreen() {
             })}
           </Text>
 
-          <Text style={styles.sectionLabel}>
-            Como foi seu dia?
-          </Text>
+          <Text style={styles.sectionLabel}>Como foi seu dia?</Text>
 
           <View style={styles.textAreaBox}>
             <TextInput
@@ -203,10 +191,7 @@ export default function DiarioScreen() {
             <Text style={styles.historyTitle}>Diários anteriores</Text>
 
             {carregandoDiarios && (
-              <ActivityIndicator
-                size="large"
-                color={colors.textDark}
-              />
+              <ActivityIndicator size="large" color={colors.textDark} />
             )}
 
             {!!erroDiarios && (
@@ -248,9 +233,7 @@ export default function DiarioScreen() {
             activeOpacity={0.8}
             onPress={salvarDiario}
           >
-            <Text style={styles.saveButtonText}>
-              Salvar e enviar
-            </Text>
+            <Text style={styles.saveButtonText}>Salvar e enviar</Text>
 
             <Ionicons
               name="arrow-forward"
@@ -259,9 +242,7 @@ export default function DiarioScreen() {
             />
           </TouchableOpacity>
 
-          <Text style={styles.footerText}>
-            {footerNote}
-          </Text>
+          <Text style={styles.footerText}>{footerNote}</Text>
         </View>
       </SafeAreaView>
     </View>

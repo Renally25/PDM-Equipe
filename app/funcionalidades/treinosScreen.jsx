@@ -9,14 +9,13 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { colors, styles } from "../styles/treinosStyles";
-import { obterSessao } from "../utils/session";
+import { colors, styles } from "../../styles/treinosStyles";
+import { obterSessao } from "../../utils/session";
 
 const tituloTela = "Meus Treinos";
 
 const apiUrl =
-  process.env.EXPO_PUBLIC_AUTH_API ||
-  process.env.NEXT_PUBLIC_AUTH_API;
+  process.env.EXPO_PUBLIC_AUTH_API || process.env.NEXT_PUBLIC_AUTH_API;
 
 export default function TreinosScreen() {
   const [treinos, setTreinos] = useState([]);
@@ -42,7 +41,7 @@ export default function TreinosScreen() {
 
       try {
         const resposta = await fetch(
-          `${apiUrl}/api/Treino?codusuario=${encodeURIComponent(codusuario)}`
+          `${apiUrl}/api/Treino?codusuario=${encodeURIComponent(codusuario)}`,
         );
 
         if (!resposta.ok) {
@@ -69,7 +68,7 @@ export default function TreinosScreen() {
 
   function abrirTreino(treino) {
     router.push({
-      pathname: "/treinoDetalhes",
+      pathname: "/funcionalidades/treinoDetalhes",
       params: {
         codusuario: String(codusuario),
         codtreino: String(treino.codtreino),
@@ -91,7 +90,7 @@ export default function TreinosScreen() {
               style={styles.backButton}
               onPress={() =>
                 router.push({
-                  pathname: "/homeScreen",
+                  pathname: "/home/homeScreen",
                   params: {
                     codusuario: String(codusuario),
                   },
@@ -99,28 +98,17 @@ export default function TreinosScreen() {
               }
               activeOpacity={0.7}
             >
-              <Ionicons
-                name="arrow-back"
-                size={22}
-                color={colors.textDark}
-              />
+              <Ionicons name="arrow-back" size={22} color={colors.textDark} />
             </TouchableOpacity>
 
             <Text style={styles.headerTitle}>{tituloTela}</Text>
           </View>
 
           {loading && (
-            <ActivityIndicator
-              size="large"
-              color={colors.textDark}
-            />
+            <ActivityIndicator size="large" color={colors.textDark} />
           )}
 
-          {!!error && (
-            <Text style={styles.observacaoText}>
-              {error}
-            </Text>
-          )}
+          {!!error && <Text style={styles.observacaoText}>{error}</Text>}
 
           {!loading &&
             !error &&
@@ -158,13 +146,9 @@ export default function TreinosScreen() {
               );
             })}
 
-          {!loading &&
-            !error &&
-            treinos.length === 0 && (
-              <Text style={styles.observacaoText}>
-                Nenhum treino encontrado.
-              </Text>
-            )}
+          {!loading && !error && treinos.length === 0 && (
+            <Text style={styles.observacaoText}>Nenhum treino encontrado.</Text>
+          )}
         </ScrollView>
 
         <View style={styles.barraNavegacaoInferior}>
@@ -172,36 +156,28 @@ export default function TreinosScreen() {
             style={styles.navIconWrapper}
             onPress={() =>
               router.push({
-                pathname: "/homeScreen",
+                pathname: "/home/homeScreen",
                 params: {
                   codusuario: String(codusuario),
                 },
               })
             }
           >
-            <Ionicons
-              name="home-outline"
-              size={26}
-              color={colors.white}
-            />
+            <Ionicons name="home-outline" size={26} color={colors.white} />
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.navIconWrapper}
             onPress={() =>
               router.push({
-                pathname: "/profileScreen",
+                pathname: "/home/PerfilScreen",
                 params: {
                   codusuario: String(codusuario),
                 },
               })
             }
           >
-            <Ionicons
-              name="person-outline"
-              size={26}
-              color={colors.white}
-            />
+            <Ionicons name="person-outline" size={26} color={colors.white} />
           </TouchableOpacity>
         </View>
       </SafeAreaView>

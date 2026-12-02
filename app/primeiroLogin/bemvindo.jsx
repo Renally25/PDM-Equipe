@@ -3,15 +3,9 @@ import Feather from "@expo/vector-icons/Feather";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { router, useLocalSearchParams } from "expo-router";
 
-import {
-  Image,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
-import styles from "../styles/bemvindoStyles";
+import styles from "../../styles/bemvindoStyles";
 
 export default function Bemvindo() {
   // Recupera os parâmetros enviados para esta tela
@@ -23,21 +17,16 @@ export default function Bemvindo() {
   const handleContinuar = () => {
     // Verifica se o código do usuário existe
     if (!codusuario) {
-      console.error(
-        "codusuario não foi recebido na tela Bemvindo."
-      );
+      console.error("codusuario não foi recebido na tela Bemvindo.");
 
-      console.error(
-        "Parâmetros recebidos:",
-        params
-      );
+      console.error("Parâmetros recebidos:", params);
 
       return;
     }
 
     // Vai para a primeira configuração
     router.push({
-      pathname: "./anamnese/config1",
+      pathname: "/primeiroLogin/anamnese/config1",
       params: {
         codusuario: String(codusuario),
       },
@@ -59,71 +48,41 @@ export default function Bemvindo() {
         }}
       />
 
-      <Text style={styles.titulo}>
-        Bem-vindo!
-      </Text>
+      <Text style={styles.titulo}>Bem-vindo!</Text>
 
       <Text style={styles.subtitulo}>
-        Vamos configurar seu perfil para que seu
-        acompanhamento seja personalizado.
+        Vamos configurar seu perfil para que seu acompanhamento seja
+        personalizado.
       </Text>
 
       <View style={styles.iconContainer}>
         <View style={styles.icon}>
-          <Feather
-            name="user"
-            size={24}
-            color="#013E24"
-            borderColor="white"
-          />
+          <Feather name="user" size={24} color="#013E24" borderColor="white" />
         </View>
 
-        <Text style={styles.minitext}>
-          Fotos de perfil
-        </Text>
+        <Text style={styles.minitext}>Fotos de perfil</Text>
       </View>
 
       <View style={styles.iconContainer}>
         <View style={styles.icon}>
-          <MaterialCommunityIcons
-            name="dumbbell"
-            size={24}
-            color="#013E24"
-          />
+          <MaterialCommunityIcons name="dumbbell" size={24} color="#013E24" />
         </View>
 
-        <Text style={styles.minitext}>
-          Dados físicos e objetivos
-        </Text>
+        <Text style={styles.minitext}>Dados físicos e objetivos</Text>
       </View>
 
       <View style={styles.iconContainer}>
         <View style={styles.icon}>
-          <Feather
-            name="heart"
-            size={24}
-            color="#013E24"
-          />
+          <Feather name="heart" size={24} color="#013E24" />
         </View>
 
-        <Text style={styles.minitext}>
-          Estado emocional e saúde
-        </Text>
+        <Text style={styles.minitext}>Estado emocional e saúde</Text>
       </View>
 
-      <TouchableOpacity
-        style={styles.button}
-        onPress={handleContinuar}
-      >
-        <Text style={styles.textButton}>
-          Continuar
-        </Text>
+      <TouchableOpacity style={styles.button} onPress={handleContinuar}>
+        <Text style={styles.textButton}>Continuar</Text>
 
-        <AntDesign
-          name="arrow-right"
-          size={24}
-          color="white"
-        />
+        <AntDesign name="arrow-right" size={24} color="white" />
       </TouchableOpacity>
     </ScrollView>
   );

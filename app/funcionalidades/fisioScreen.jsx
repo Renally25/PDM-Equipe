@@ -2,15 +2,15 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-  ActivityIndicator,
+    ActivityIndicator,
     SafeAreaView,
     ScrollView,
     Text,
     TouchableOpacity,
-    View
+    View,
 } from "react-native";
-import { colors, styles } from "../styles/fisioStyles";
-import { obterSessao } from "../utils/session";
+import { colors, styles } from "../../styles/fisioStyles";
+import { obterSessao } from "../../utils/session";
 
 const tituloTela = "Fisioterapia";
 
@@ -62,8 +62,9 @@ export default function FisioScreen() {
               key: String(protocolo.codprotocolo),
               code: protocolo.codprotocolo,
               description: protocolo.descricao || "Protocolo de fisioterapia",
-              exercises: exercicios.map((exercicio) =>
-                `${exercicio.nome}: ${exercicio.series || 0} séries - ${exercicio.repeticoes || 0} repetições`,
+              exercises: exercicios.map(
+                (exercicio) =>
+                  `${exercicio.nome}: ${exercicio.series || 0} séries - ${exercicio.repeticoes || 0} repetições`,
               ),
             };
           }),
@@ -93,7 +94,7 @@ export default function FisioScreen() {
           <View style={styles.headerRow}>
             <TouchableOpacity
               style={styles.backButton}
-              onPress={() => router.push("/homeScreen")}
+              onPress={() => router.push("/home/homeScreen")}
               activeOpacity={0.7}
             >
               <Ionicons name="arrow-back" size={22} color={colors.textDark} />
@@ -101,41 +102,47 @@ export default function FisioScreen() {
             <Text style={styles.headerTitle}>{tituloTela}</Text>
           </View>
 
-          {loading && <ActivityIndicator size="large" color={colors.textDark} />}
+          {loading && (
+            <ActivityIndicator size="large" color={colors.textDark} />
+          )}
           {!!error && <Text style={styles.observacaoText}>{error}</Text>}
 
-          {!loading && !error && protocolos.map((item) => (
-            <View key={item.key} style={styles.card}>
-              <View style={styles.cardHeader}>
-                <Text style={styles.cardTitle}>
-                  Protocolo {item.code} - {item.description}
-                </Text>
-              </View>
+          {!loading &&
+            !error &&
+            protocolos.map((item) => (
+              <View key={item.key} style={styles.card}>
+                <View style={styles.cardHeader}>
+                  <Text style={styles.cardTitle}>
+                    Protocolo {item.code} - {item.description}
+                  </Text>
+                </View>
 
-              <View style={styles.expandedPanel}>
-                <View style={styles.listaExercicios}>
-                  {item.exercises.map((exercicio, idx) => (
-                    <Text
-                      key={exercicio}
-                      style={
-                        idx === 0
-                          ? styles.exercicioDestaque
-                          : styles.textoExercicio
-                      }
-                    >
-                      {exercicio}
-                    </Text>
-                  ))}
-                </View>
-                <View style={styles.scrollbarTrack}>
-                  <View style={styles.scrollbarThumb} />
+                <View style={styles.expandedPanel}>
+                  <View style={styles.listaExercicios}>
+                    {item.exercises.map((exercicio, idx) => (
+                      <Text
+                        key={exercicio}
+                        style={
+                          idx === 0
+                            ? styles.exercicioDestaque
+                            : styles.textoExercicio
+                        }
+                      >
+                        {exercicio}
+                      </Text>
+                    ))}
+                  </View>
+                  <View style={styles.scrollbarTrack}>
+                    <View style={styles.scrollbarThumb} />
+                  </View>
                 </View>
               </View>
-            </View>
-          ))}
+            ))}
 
           {!loading && !error && protocolos.length === 0 && (
-            <Text style={styles.observacaoText}>Nenhum protocolo encontrado.</Text>
+            <Text style={styles.observacaoText}>
+              Nenhum protocolo encontrado.
+            </Text>
           )}
 
           <View style={styles.observacaoContainer}>
@@ -153,7 +160,7 @@ export default function FisioScreen() {
               name="home-outline"
               size={26}
               color={colors.white}
-              onPress={() => router.push("/homeScreen")}
+              onPress={() => router.push("/home/homeScreen")}
             />
           </TouchableOpacity>
           <TouchableOpacity style={styles.navIconWrapper}>
@@ -161,7 +168,7 @@ export default function FisioScreen() {
               name="person-outline"
               size={26}
               color={colors.white}
-              onPress={() => router.push("/PerfilScreen")}
+              onPress={() => router.push("/home/PerfilScreen")}
             />
           </TouchableOpacity>
         </View>

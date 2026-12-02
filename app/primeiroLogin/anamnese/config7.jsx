@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import styles from "../../styles/configPerfilStyles";
+import styles from "../../../styles/configPerfilStyles";
 
 export default function Config7() {
   const { codusuario } = useLocalSearchParams();
@@ -72,7 +72,7 @@ export default function Config7() {
       );
 
       router.push({
-        pathname: "./configTermo",
+        pathname: "/primeiroLogin/anamnese/configTermo",
         params: {
           codusuario: String(codigoUsuario),
         },

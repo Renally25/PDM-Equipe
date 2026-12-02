@@ -2,20 +2,19 @@ import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-  ActivityIndicator,
-  SafeAreaView,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    ActivityIndicator,
+    SafeAreaView,
+    ScrollView,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
-import { colors, styles } from "../styles/treinosStyles";
-import { obterSessao } from "../utils/session";
+import { colors, styles } from "../../styles/treinosStyles";
+import { obterSessao } from "../../utils/session";
 
 const apiUrl =
-  process.env.EXPO_PUBLIC_AUTH_API ||
-  process.env.NEXT_PUBLIC_AUTH_API;
+  process.env.EXPO_PUBLIC_AUTH_API || process.env.NEXT_PUBLIC_AUTH_API;
 
 export default function TreinoDetalhesScreen() {
   const params = useLocalSearchParams();
@@ -29,8 +28,7 @@ export default function TreinoDetalhesScreen() {
   const descricao = Array.isArray(params.descricao)
     ? params.descricao[0]
     : params.descricao;
-  const codusuario =
-    paramUsuario || sessao?.usuario?.codusuario;
+  const codusuario = paramUsuario || sessao?.usuario?.codusuario;
 
   const [exercicios, setExercicios] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -57,7 +55,7 @@ export default function TreinoDetalhesScreen() {
 
       try {
         const resposta = await fetch(
-          `${apiUrl}/api/Treino?codusuario=${encodeURIComponent(codusuario)}`
+          `${apiUrl}/api/Treino?codusuario=${encodeURIComponent(codusuario)}`,
         );
 
         if (!resposta.ok) {
@@ -71,7 +69,7 @@ export default function TreinoDetalhesScreen() {
         }
 
         const treino = dados.find(
-          (item) => String(item.codtreino) === String(paramTreino)
+          (item) => String(item.codtreino) === String(paramTreino),
         );
 
         if (!treino) {
@@ -80,7 +78,7 @@ export default function TreinoDetalhesScreen() {
         }
 
         setExercicios(
-          Array.isArray(treino.exercicios) ? treino.exercicios : []
+          Array.isArray(treino.exercicios) ? treino.exercicios : [],
         );
       } catch (requestError) {
         console.error(requestError);
@@ -127,9 +125,8 @@ export default function TreinoDetalhesScreen() {
     }
 
     const pesoDigitado = rascunho.peso.trim();
-    const peso = pesoDigitado === ""
-      ? null
-      : Number(pesoDigitado.replace(",", "."));
+    const peso =
+      pesoDigitado === "" ? null : Number(pesoDigitado.replace(",", "."));
     const series = Number(rascunho.series);
     const repeticoes = Number(rascunho.repeticoes);
 
@@ -148,9 +145,10 @@ export default function TreinoDetalhesScreen() {
       return;
     }
 
-    const pesoAtual = exercicio.peso == null || exercicio.peso === ""
-      ? null
-      : Number(exercicio.peso);
+    const pesoAtual =
+      exercicio.peso == null || exercicio.peso === ""
+        ? null
+        : Number(exercicio.peso);
     const alteracoes = {};
 
     if (peso !== pesoAtual) {
@@ -183,13 +181,13 @@ export default function TreinoDetalhesScreen() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(alteracoes),
-        }
+        },
       );
       const dados = await resposta.json();
 
       if (!resposta.ok) {
         throw new Error(
-          dados.error || "Não foi possível salvar as alterações."
+          dados.error || "Não foi possível salvar as alterações.",
         );
       }
 
@@ -197,8 +195,8 @@ export default function TreinoDetalhesScreen() {
         atuais.map((item) =>
           String(item.codexercicio) === String(exercicio.codexercicio)
             ? { ...item, ...dados }
-            : item
-        )
+            : item,
+        ),
       );
       setRascunho({
         peso: dados.peso == null ? "" : String(dados.peso),
@@ -209,7 +207,7 @@ export default function TreinoDetalhesScreen() {
     } catch (requestError) {
       console.error("Erro ao salvar alterações do exercício:", requestError);
       setErroEdicao(
-        requestError?.message || "Não foi possível salvar as alterações."
+        requestError?.message || "Não foi possível salvar as alterações.",
       );
     } finally {
       setSalvando(false);
@@ -230,39 +228,27 @@ export default function TreinoDetalhesScreen() {
               onPress={() => router.back()}
               activeOpacity={0.7}
             >
-              <Ionicons
-                name="arrow-back"
-                size={22}
-                color={colors.textDark}
-              />
+              <Ionicons name="arrow-back" size={22} color={colors.textDark} />
             </TouchableOpacity>
 
-            <Text style={styles.headerTitle}>
-              {descricao || "Treino"}
-            </Text>
+            <Text style={styles.headerTitle}>{descricao || "Treino"}</Text>
           </View>
 
           {loading && (
-            <ActivityIndicator
-              size="large"
-              color={colors.textDark}
-            />
+            <ActivityIndicator size="large" color={colors.textDark} />
           )}
 
-          {!!error && (
-            <Text style={styles.observacaoText}>
-              {error}
-            </Text>
-          )}
+          {!!error && <Text style={styles.observacaoText}>{error}</Text>}
 
           {!loading &&
             !error &&
             exercicios.map((exercicio, index) => {
               const codigo = String(exercicio.codexercicio);
               const expandido = exercicioAberto === codigo;
-              const pesoAtual = exercicio.peso == null
-                ? "Sem carga definida"
-                : `${exercicio.peso} kg`;
+              const pesoAtual =
+                exercicio.peso == null
+                  ? "Sem carga definida"
+                  : `${exercicio.peso} kg`;
 
               return (
                 <View
@@ -356,9 +342,7 @@ export default function TreinoDetalhesScreen() {
                       </View>
 
                       {!!erroEdicao && (
-                        <Text style={styles.exerciseError}>
-                          {erroEdicao}
-                        </Text>
+                        <Text style={styles.exerciseError}>{erroEdicao}</Text>
                       )}
                       {!!mensagemEdicao && (
                         <Text style={styles.exerciseSuccess}>
@@ -385,13 +369,11 @@ export default function TreinoDetalhesScreen() {
               );
             })}
 
-          {!loading &&
-            !error &&
-            exercicios.length === 0 && (
-              <Text style={styles.observacaoText}>
-                Nenhum exercício cadastrado para este treino.
-              </Text>
-            )}
+          {!loading && !error && exercicios.length === 0 && (
+            <Text style={styles.observacaoText}>
+              Nenhum exercício cadastrado para este treino.
+            </Text>
+          )}
         </ScrollView>
 
         <View style={styles.barraNavegacaoInferior}>
@@ -399,36 +381,28 @@ export default function TreinoDetalhesScreen() {
             style={styles.navIconWrapper}
             onPress={() =>
               router.push({
-                pathname: "/homeScreen",
+                pathname: "/home/homeScreen",
                 params: {
                   codusuario: String(codusuario),
                 },
               })
             }
           >
-            <Ionicons
-              name="home-outline"
-              size={26}
-              color={colors.white}
-            />
+            <Ionicons name="home-outline" size={26} color={colors.white} />
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.navIconWrapper}
             onPress={() =>
               router.push({
-                pathname: "/profileScreen",
+                pathname: "/home/PerfilScreen",
                 params: {
                   codusuario: String(codusuario),
                 },
               })
             }
           >
-            <Ionicons
-              name="person-outline"
-              size={26}
-              color={colors.white}
-            />
+            <Ionicons name="person-outline" size={26} color={colors.white} />
           </TouchableOpacity>
         </View>
       </SafeAreaView>

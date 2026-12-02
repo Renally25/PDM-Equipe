@@ -8,11 +8,10 @@ import {
   TouchableOpacity,
 } from "react-native";
 
-import styles from "../styles/styles";
+import styles from "../../styles/styles";
 
 const apiUrl =
-  process.env.EXPO_PUBLIC_AUTH_API ||
-  process.env.NEXT_PUBLIC_AUTH_API;
+  process.env.EXPO_PUBLIC_AUTH_API || process.env.NEXT_PUBLIC_AUTH_API;
 
 export default function RecuperarSenha() {
   const params = useLocalSearchParams();
@@ -30,9 +29,7 @@ export default function RecuperarSenha() {
     setErro(false);
 
     if (!apiUrl) {
-      setMensagem(
-        "Configure EXPO_PUBLIC_AUTH_API para recuperar sua senha."
-      );
+      setMensagem("Configure EXPO_PUBLIC_AUTH_API para recuperar sua senha.");
       setErro(true);
       return;
     }
@@ -72,20 +69,20 @@ export default function RecuperarSenha() {
           dados.error ||
             dados.message ||
             dados.mensagem ||
-            "Não foi possível solicitar a recuperação da senha."
+            "Não foi possível solicitar a recuperação da senha.",
         );
       }
 
       setMensagem(
         dados.message ||
-          "Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha."
+          "Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha.",
       );
       setSolicitacaoEnviada(true);
     } catch (requestError) {
       console.error("Erro ao solicitar recuperação de senha:", requestError);
       setMensagem(
         requestError?.message ||
-          "Não foi possível solicitar a recuperação da senha."
+          "Não foi possível solicitar a recuperação da senha.",
       );
       setErro(true);
     } finally {
@@ -134,10 +131,7 @@ export default function RecuperarSenha() {
 
       {!!mensagem && (
         <Text
-          style={[
-            styles.recuperacaoMensagem,
-            erro && styles.recuperacaoErro,
-          ]}
+          style={[styles.recuperacaoMensagem, erro && styles.recuperacaoErro]}
           accessibilityRole="alert"
         >
           {mensagem}

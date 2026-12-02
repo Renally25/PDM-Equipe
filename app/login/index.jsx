@@ -1,25 +1,24 @@
 import { router } from "expo-router";
 
 import {
-  Image,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    Image,
+    ScrollView,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 
 import { useState } from "react";
 
-import styles from "../styles/styles";
+import styles from "../../styles/styles";
 
-import { definirSessao } from "../utils/session";
+import { definirSessao } from "../../utils/session";
 
 const apiUrl =
-  process.env.EXPO_PUBLIC_AUTH_API ||
-  process.env.NEXT_PUBLIC_AUTH_API;
+  process.env.EXPO_PUBLIC_AUTH_API || process.env.NEXT_PUBLIC_AUTH_API;
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -33,17 +32,13 @@ export default function Login() {
 
     // Verifica se a API está configurada
     if (!apiUrl) {
-      setErro(
-        "Configure EXPO_PUBLIC_AUTH_API para entrar."
-      );
+      setErro("Configure EXPO_PUBLIC_AUTH_API para entrar.");
       return;
     }
 
     // Verifica os campos
     if (!email.trim() || !senha) {
-      setErro(
-        "Informe seu e-mail e sua senha."
-      );
+      setErro("Informe seu e-mail e sua senha.");
       return;
     }
 
@@ -54,19 +49,16 @@ export default function Login() {
       console.log(`Fazendo login para ${email.trim()}...`);
       console.log(`${apiUrl}/api/login`);
 
-      const resposta = await fetch(
-        `${apiUrl}/api/login`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            email: email.trim(),
-            senha,
-          }),
-        }
-      );
+      const resposta = await fetch(`${apiUrl}/api/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email.trim(),
+          senha,
+        }),
+      });
 
       console.log(`Resposta do login para ${email.trim()}:`, resposta);
 
@@ -75,22 +67,15 @@ export default function Login() {
 
       // Verifica erro no login
       if (!resposta.ok) {
-        throw new Error(
-          dados.message ||
-            dados.mensagem ||
-            "Login inválido."
-        );
+        throw new Error(dados.message || dados.mensagem || "Login inválido.");
       }
 
       // Verifica se a API retornou o usuário
       if (!dados.usuario) {
-        console.error(
-          "A API não retornou o objeto usuario:",
-          dados
-        );
+        console.error("A API não retornou o objeto usuario:", dados);
 
         throw new Error(
-          "O login foi realizado, mas os dados do usuário não foram retornados."
+          "O login foi realizado, mas os dados do usuário não foram retornados.",
         );
       }
 
@@ -102,18 +87,13 @@ export default function Login() {
         dados.usuario.idusuario;
 
       // Se não encontrou o código
-      if (
-        codusuario === undefined ||
-        codusuario === null
-      ) {
+      if (codusuario === undefined || codusuario === null) {
         console.error(
           "Não foi possível encontrar codusuario em dados.usuario:",
-          dados.usuario
+          dados.usuario,
         );
 
-        throw new Error(
-          "O servidor não retornou o código do usuário."
-        );
+        throw new Error("O servidor não retornou o código do usuário.");
       }
 
       // Salva a sessão
@@ -130,8 +110,8 @@ export default function Login() {
        * e depois pela anamnese.
        */
       if (dados.usuario.primeiro_acesso === true) {
-        router.push({
-          pathname: "/bemvindo",
+       router.push({
+          pathname: "/primeiroLogin/bemvindo",
           params: {
             codusuario: String(codusuario),
           },
@@ -147,21 +127,15 @@ export default function Login() {
        * vai diretamente para a HomeScreen.
        */
       router.push({
-        pathname: "/homeScreen",
+        pathname: "/home/homeScreen",
         params: {
           codusuario: String(codusuario),
         },
       });
     } catch (requestError) {
-      console.error(
-        "Erro no login:",
-        requestError
-      );
+      console.error("Erro no login:", requestError);
 
-      setErro(
-        requestError?.message ||
-          "Não foi possível entrar."
-      );
+      setErro(requestError?.message || "Não foi possível entrar.");
     } finally {
       setCarregando(false);
     }
@@ -182,17 +156,11 @@ export default function Login() {
         }}
       />
 
-      <Text style={styles.titulo}>
-        Entrar
-      </Text>
+      <Text style={styles.titulo}>Entrar</Text>
 
-      <Text style={styles.subtitle}>
-        Use os dados enviados pela academia
-      </Text>
+      <Text style={styles.subtitle}>Use os dados enviados pela academia</Text>
 
-      <Text style={styles.texto}>
-        E-mail
-      </Text>
+      <Text style={styles.texto}>E-mail</Text>
 
       <TextInput
         placeholder="aluno@gmail.com"
@@ -203,9 +171,7 @@ export default function Login() {
         keyboardType="email-address"
       />
 
-      <Text style={styles.texto}>
-        Senha
-      </Text>
+      <Text style={styles.texto}>Senha</Text>
 
       <View style={styles.passwordContainer}>
         <TextInput
@@ -229,24 +195,18 @@ export default function Login() {
         </TouchableOpacity>
       </View>
 
-      {!!erro && (
-        <Text style={styles.texto}>
-          {erro}
-        </Text>
-      )}
+      {!!erro && <Text style={styles.texto}>{erro}</Text>}
 
       <TouchableOpacity
         onPress={() =>
           router.push({
-            pathname: "/recuperarSenha",
+            pathname: "/login/recuperarSenha",
             params: { email: email.trim() },
           })
         }
         accessibilityRole="button"
       >
-        <Text style={styles.textoOblivio}>
-          Esqueceu a senha?
-        </Text>
+        <Text style={styles.textoOblivio}>Esqueceu a senha?</Text>
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -255,9 +215,7 @@ export default function Login() {
         disabled={carregando}
       >
         <Text style={styles.textbutton}>
-          {carregando
-            ? "Entrando..."
-            : "Entrar"}
+          {carregando ? "Entrando..." : "Entrar"}
         </Text>
       </TouchableOpacity>
 

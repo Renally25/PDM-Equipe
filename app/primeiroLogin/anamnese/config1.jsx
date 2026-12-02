@@ -11,7 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import styles from "../../styles/configPerfilStyles";
+import styles from "../../../styles/configPerfilStyles";
 
 export default function Config1() {
   const [image, setImage] = useState(null);
@@ -193,7 +193,7 @@ export default function Config1() {
 
     if (salvoComSucesso) {
       router.push({
-        pathname: "./config2",
+        pathname: "/primeiroLogin/anamnese/config2",
         params: {
           codusuario: String(codusuario),
         },

@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import styles from "../../styles/configPerfilStyles";
+import styles from "../../../styles/configPerfilStyles";
 
 export default function Config3() {
   const { codusuario } = useLocalSearchParams();
@@ -92,7 +92,7 @@ export default function Config3() {
       await AsyncStorage.setItem(chave, JSON.stringify(anamneseAtualizada));
 
       router.push({
-        pathname: "./config4",
+        pathname: "/primeiroLogin/anamnese/config4",
         params: {
           codusuario: String(codigoUsuario),
         },

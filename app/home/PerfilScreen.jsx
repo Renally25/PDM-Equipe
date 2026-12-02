@@ -10,8 +10,8 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { colors, styles } from "../styles/perfilStyles";
-import { obterSessao } from "../utils/session";
+import { colors, styles } from "../../styles/perfilStyles";
+import { obterSessao } from "../../utils/session";
 
 const apiUrl =
   process.env.EXPO_PUBLIC_AUTH_API ||
@@ -240,7 +240,7 @@ export default function PerfilScreen() {
               style={styles.backButton}
               onPress={() =>
                 router.push({
-                  pathname: "/homeScreen",
+                  pathname: "/home/homeScreen",
                   params: {
                     codusuario: String(codigoUsuario),
                   },
