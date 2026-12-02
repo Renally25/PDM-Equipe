@@ -14,18 +14,18 @@ import {
   AppointmentCard,
   EventCard,
   SelectionButton,
-} from "../../components/consultas/AppointmentComponents";
-import CalendarDay from "../../components/consultas/CalendarDay";
-import MonthHeader from "../../components/consultas/MonthHeader";
+} from "../components/consultas/AppointmentComponents";
+import CalendarDay from "../components/consultas/CalendarDay";
+import MonthHeader from "../components/consultas/MonthHeader";
 import {
   buildMonthGrid,
   dateKey,
   eventDate,
   eventDateTime,
   formatAppointment,
-} from "../../utils/consultasUtils";
-import { obterSessao } from "../../utils/session";
-import styles from "../../styles/consultasStyles";
+} from "../utils/consultasUtils";
+import { obterSessao } from "../utils/session";
+import styles from "../styles/consultasStyles";
 
 const weekDays = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SAB"];
 

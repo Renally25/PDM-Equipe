@@ -13,9 +13,9 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { useState } from "react";
 
-import styles from "../../styles/styles";
+import styles from "../styles/styles";
 
-import { definirSessao } from "../../utils/session";
+import { definirSessao } from "../utils/session";
 
 const apiUrl =
   process.env.EXPO_PUBLIC_AUTH_API || process.env.NEXT_PUBLIC_AUTH_API;
@@ -148,7 +148,7 @@ export default function Login() {
       showsVerticalScrollIndicator={true}
     >
       <Image
-        source={require("../assets/images/Logo Raggio.png")}
+        source={require("../../assets/images/Logo Raggio.png")}
         style={{
           height: 200,
           width: 200,

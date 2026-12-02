@@ -8,8 +8,8 @@ import {
 } from "react-native";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { colors, styles } from "../../styles/homeScreenStyles";
-import { obterSessao } from "../../utils/session";
+import { colors, styles } from "../styles/homeScreenStyles";
+import { obterSessao } from "../utils/session";
 
 const apiUrl =
   process.env.EXPO_PUBLIC_AUTH_API ||

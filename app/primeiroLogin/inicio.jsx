@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from "expo-router";
 
 import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
-import styles from "../../styles/inicioStyles";
+import styles from "../styles/inicioStyles";
 
 export default function Inicio() {
   const { codusuario } = useLocalSearchParams();
@@ -17,7 +17,7 @@ export default function Inicio() {
     >
       <View style={styles.container}>
         <Image
-          source={require("../assets/images/Logo Raggio.png")}
+          source={require("../../assets/images/Logo Raggio.png")}
           style={styles.heroImage}
         />
 

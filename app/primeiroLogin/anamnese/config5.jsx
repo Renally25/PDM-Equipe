@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import styles from "../../../styles/configPerfilStyles";
+import styles from "../../styles/configPerfilStyles";
 
 export default function Config5() {
   const { codusuario } = useLocalSearchParams();

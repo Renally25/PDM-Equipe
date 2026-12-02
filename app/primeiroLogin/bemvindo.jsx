@@ -5,7 +5,7 @@ import { router, useLocalSearchParams } from "expo-router";
 
 import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
-import styles from "../../styles/bemvindoStyles";
+import styles from "../styles/bemvindoStyles";
 
 export default function Bemvindo() {
   // Recupera os parâmetros enviados para esta tela
@@ -40,7 +40,7 @@ export default function Bemvindo() {
       showsVerticalScrollIndicator={true}
     >
       <Image
-        source={require("../assets/images/Logo Raggio.png")}
+        source={require("../../assets/images/Logo Raggio.png")}
         style={{
           width: 200,
           height: 200,

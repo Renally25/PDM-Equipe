@@ -9,8 +9,8 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
-import { colors, styles } from "../../styles/fisioStyles";
-import { obterSessao } from "../../utils/session";
+import { colors, styles } from "../styles/fisioStyles";
+import { obterSessao } from "../utils/session";
 
 const tituloTela = "Fisioterapia";
 

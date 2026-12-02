@@ -3,7 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Alert, ScrollView, Text, TouchableOpacity, View } from "react-native";
-import styles from "../../../styles/configPerfilStyles";
+import styles from "../../styles/configPerfilStyles";
 
 export default function ConfigTermo() {
   const { codusuario } = useLocalSearchParams();

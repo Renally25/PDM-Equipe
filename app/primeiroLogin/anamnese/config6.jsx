@@ -10,7 +10,7 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
-import styles from "../../../styles/configPerfilStyles";
+import styles from "../../styles/configPerfilStyles";
 
 export default function Config6() {
   const { codusuario } = useLocalSearchParams();

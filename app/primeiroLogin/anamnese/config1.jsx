@@ -11,7 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import styles from "../../../styles/configPerfilStyles";
+import styles from "../../styles/configPerfilStyles";
 
 export default function Config1() {
   const [image, setImage] = useState(null);
