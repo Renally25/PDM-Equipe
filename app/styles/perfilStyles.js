@@ -167,4 +167,21 @@ export const styles = StyleSheet.create({
   passwordSuccess: {
     color: colors.cardBorder,
   },
+  logoutButton: {
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: '#9B2C2C',
+    borderRadius: 14,
+    paddingVertical: 14,
+    marginTop: 8,
+    marginBottom: 16,
+  },
+  logoutButtonDisabled: {
+    opacity: 0.6,
+  },
+  logoutButtonText: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#9B2C2C',
+  },
 });

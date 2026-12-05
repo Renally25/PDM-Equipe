@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
+  Alert,
   Image,
   SafeAreaView,
   ScrollView,
@@ -11,7 +12,7 @@ import {
   View,
 } from "react-native";
 import { colors, styles } from "../styles/perfilStyles";
-import { obterSessao } from "../utils/session";
+import { limparSessao, obterSessao } from "../utils/session";
 
 const apiUrl =
   process.env.EXPO_PUBLIC_AUTH_API ||
@@ -39,6 +40,7 @@ export default function PerfilScreen() {
   const [salvandoSenha, setSalvandoSenha] = useState(false);
   const [mensagemSenha, setMensagemSenha] = useState("");
   const [erroSenha, setErroSenha] = useState(false);
+  const [saindoDaConta, setSaindoDaConta] = useState(false);
 
   useEffect(() => {
     async function buscarDadosFisicos() {
@@ -227,6 +229,34 @@ export default function PerfilScreen() {
     }
   }
 
+  async function sairDaConta() {
+    setSaindoDaConta(true);
+
+    try {
+      await limparSessao();
+      router.replace("/login");
+    } catch (error) {
+      console.error("ERRO AO ENCERRAR SESSÃO:", error);
+      setSaindoDaConta(false);
+      Alert.alert("Erro", "Não foi possível sair da conta. Tente novamente.");
+    }
+  }
+
+  function confirmarSaida() {
+    Alert.alert(
+      "Sair da conta?",
+      "Você precisará entrar novamente para acessar sua conta.",
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Sair",
+          style: "destructive",
+          onPress: () => void sairDaConta(),
+        },
+      ],
+    );
+  }
+
   return (
     <View style={styles.frame}>
       <SafeAreaView style={styles.safeArea}>
@@ -405,6 +435,20 @@ export default function PerfilScreen() {
               size={18}
               color={colors.textDark}
             />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[
+              styles.logoutButton,
+              saindoDaConta && styles.logoutButtonDisabled,
+            ]}
+            onPress={confirmarSaida}
+            disabled={saindoDaConta}
+            accessibilityRole="button"
+          >
+            <Text style={styles.logoutButtonText}>
+              {saindoDaConta ? "Saindo..." : "Sair da conta"}
+            </Text>
           </TouchableOpacity>
         </ScrollView>
       </SafeAreaView>
