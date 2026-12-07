@@ -64,6 +64,20 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
+  changePhotoButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 10,
+  },
+  changePhotoButtonDisabled: {
+    opacity: 0.6,
+  },
+  changePhotoButtonText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: colors.textDark,
+  },
   userName: {
     fontSize: 16,
     fontWeight: '700',

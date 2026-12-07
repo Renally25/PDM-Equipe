@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import * as ImagePicker from "expo-image-picker";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -31,6 +32,7 @@ export default function PerfilScreen() {
 
   const [dadosFisicos, setDadosFisicos] = useState(null);
   const [fotoPerfil, setFotoPerfil] = useState(null);
+  const [salvandoFoto, setSalvandoFoto] = useState(false);
   const [carregandoDadosFisicos, setCarregandoDadosFisicos] =
     useState(true);
   const [openSections, setOpenSections] = useState({});
@@ -156,6 +158,95 @@ export default function PerfilScreen() {
       [key]: !prev[key],
     }));
   };
+
+  async function alterarFotoPerfil() {
+    if (!apiUrl || !codigoUsuario) {
+      Alert.alert(
+        "Erro",
+        !apiUrl
+          ? "Não foi possível conectar ao servidor."
+          : "Não foi possível identificar o usuário.",
+      );
+      return;
+    }
+
+    try {
+      const permissao =
+        await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+      if (!permissao.granted) {
+        Alert.alert(
+          "Permissão negada",
+          "Permita o acesso à galeria para escolher uma foto.",
+        );
+        return;
+      }
+
+      const resultado = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.8,
+      });
+
+      if (resultado.canceled) {
+        return;
+      }
+
+      const imagem = resultado.assets?.[0];
+
+      if (!imagem?.uri) {
+        throw new Error("Não foi possível obter a imagem selecionada.");
+      }
+
+      setSalvandoFoto(true);
+
+      const formData = new FormData();
+      formData.append("codusuario", String(codigoUsuario));
+
+      const fotoBlob = await fetch(imagem.uri).then((resposta) =>
+        resposta.blob(),
+      );
+      formData.append("foto", fotoBlob, imagem.fileName || "foto-perfil.jpg");
+
+      const resposta = await fetch(`${apiUrl}/api/Usuario`, {
+        method: "PUT",
+        headers: {
+          Accept: "application/json",
+        },
+        body: formData,
+      });
+
+      const respostaTexto = await resposta.text();
+
+      if (!resposta.ok) {
+        let mensagemErro =
+          respostaTexto || "Não foi possível salvar a foto de perfil.";
+
+        try {
+          const erroJson = JSON.parse(respostaTexto);
+          mensagemErro =
+            erroJson.message ||
+            erroJson.error ||
+            erroJson.mensagem ||
+            mensagemErro;
+        } catch {}
+
+        throw new Error(mensagemErro);
+      }
+
+      setFotoPerfil(imagem.uri);
+      Alert.alert("Sucesso", "Foto de perfil atualizada.");
+    } catch (error) {
+      console.error("ERRO AO ALTERAR FOTO DE PERFIL:", error);
+      Alert.alert(
+        "Erro",
+        error.message || "Não foi possível atualizar a foto de perfil.",
+      );
+    } finally {
+      setSalvandoFoto(false);
+    }
+  }
 
   async function alterarSenha() {
     setMensagemSenha("");
@@ -306,6 +397,27 @@ export default function PerfilScreen() {
                 />
               )}
             </View>
+
+            <TouchableOpacity
+              style={[
+                styles.changePhotoButton,
+                salvandoFoto && styles.changePhotoButtonDisabled,
+              ]}
+              onPress={alterarFotoPerfil}
+              disabled={salvandoFoto}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityLabel="Alterar foto de perfil"
+            >
+              <Ionicons
+                name="camera-outline"
+                size={16}
+                color={colors.textDark}
+              />
+              <Text style={styles.changePhotoButtonText}>
+                {salvandoFoto ? "Salvando foto..." : "Alterar foto"}
+              </Text>
+            </TouchableOpacity>
 
             <Text style={styles.userName}>
               Meu perfil
