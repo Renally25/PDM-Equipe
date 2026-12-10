@@ -115,18 +115,14 @@ export default function Config1() {
         String(codigoUsuario),
       );
 
-      const fotoBlob = await fetch(image.uri).then((res) => res.blob());
-
       formData.append(
         "foto",
-        fotoBlob,
-        "foto-perfil.jpg"
+        {
+          uri: image.uri,
+          name: "foto-perfil.jpg",
+          type: image.mimeType || "image/jpeg",
+        },
       );
-      //formData.append("foto", {
-      //  uri: image.uri,
-      //  name: "foto-perfil.jpg",
-      //  type: image.mimeType || "image/jpeg",
-     // });
 
       const response = await fetch(url, {
         method: "PUT",

@@ -203,11 +203,11 @@ export default function PerfilScreen() {
 
       const formData = new FormData();
       formData.append("codusuario", String(codigoUsuario));
-
-      const fotoBlob = await fetch(imagem.uri).then((resposta) =>
-        resposta.blob(),
-      );
-      formData.append("foto", fotoBlob, imagem.fileName || "foto-perfil.jpg");
+      formData.append("foto", {
+        uri: imagem.uri,
+        name: imagem.fileName || "foto-perfil.jpg",
+        type: imagem.mimeType || "image/jpeg",
+      });
 
       const resposta = await fetch(`${apiUrl}/api/Usuario`, {
         method: "PUT",
@@ -235,7 +235,8 @@ export default function PerfilScreen() {
         throw new Error(mensagemErro);
       }
 
-      setFotoPerfil(imagem.uri);
+      const dados = JSON.parse(respostaTexto);
+      setFotoPerfil(dados.fotoperfil);
       Alert.alert("Sucesso", "Foto de perfil atualizada.");
     } catch (error) {
       console.error("ERRO AO ALTERAR FOTO DE PERFIL:", error);
