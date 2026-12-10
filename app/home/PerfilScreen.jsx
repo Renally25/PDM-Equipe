@@ -187,6 +187,7 @@ export default function PerfilScreen() {
         allowsEditing: true,
         aspect: [1, 1],
         quality: 0.8,
+        base64: true,
       });
 
       if (resultado.canceled) {
@@ -195,26 +196,23 @@ export default function PerfilScreen() {
 
       const imagem = resultado.assets?.[0];
 
-      if (!imagem?.uri) {
+      if (!imagem?.uri || !imagem.base64) {
         throw new Error("Não foi possível obter a imagem selecionada.");
       }
 
       setSalvandoFoto(true);
 
-      const formData = new FormData();
-      formData.append("codusuario", String(codigoUsuario));
-      formData.append("foto", {
-        uri: imagem.uri,
-        name: imagem.fileName || "foto-perfil.jpg",
-        type: imagem.mimeType || "image/jpeg",
-      });
-
       const resposta = await fetch(`${apiUrl}/api/Usuario`, {
         method: "PUT",
         headers: {
           Accept: "application/json",
+          "Content-Type": "application/json",
         },
-        body: formData,
+        body: JSON.stringify({
+          codusuario: codigoUsuario,
+          fotoBase64: imagem.base64,
+          tipoFoto: imagem.mimeType || "image/jpeg",
+        }),
       });
 
       const respostaTexto = await resposta.text();

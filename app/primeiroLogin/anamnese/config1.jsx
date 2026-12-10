@@ -41,7 +41,7 @@ export default function Config1() {
           allowsEditing: true,
           aspect: [1, 1],
           quality: 0.8,
-          base64: false,
+          base64: true,
         });
 
       if (result.canceled) {
@@ -60,6 +60,7 @@ export default function Config1() {
 
       setImage({
         uri: asset.uri,
+        base64: asset.base64,
         mimeType: asset.mimeType || "image/jpeg",
       });
     } catch (error) {
@@ -84,7 +85,7 @@ export default function Config1() {
       return false;
     }
 
-    if (!image?.uri) {
+    if (!image?.uri || !image.base64) {
       Alert.alert(
         "Faltam dados",
         "Adicione uma foto de perfil para continuar.",
@@ -108,28 +109,17 @@ export default function Config1() {
       const url =
         `${process.env.EXPO_PUBLIC_AUTH_API}/api/Usuario`;
 
-      const formData = new FormData();
-
-      formData.append(
-        "codusuario",
-        String(codigoUsuario),
-      );
-
-      formData.append(
-        "foto",
-        {
-          uri: image.uri,
-          name: "foto-perfil.jpg",
-          type: image.mimeType || "image/jpeg",
-        },
-      );
-
       const response = await fetch(url, {
         method: "PUT",
         headers: {
           Accept: "application/json",
+          "Content-Type": "application/json",
         },
-        body: formData,
+        body: JSON.stringify({
+          codusuario: codigoUsuario,
+          fotoBase64: image.base64,
+          tipoFoto: image.mimeType || "image/jpeg",
+        }),
       });
 
       const respostaTexto = await response.text();
